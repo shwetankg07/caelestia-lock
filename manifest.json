@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "shwetankg07.caelestia-lock",
   "name": "Caelestia Lock",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "shwetankg07",
   "license": "GPL-3.0-only",
   "description": "Caelestia's lock screen on Omarchy's own lock: the same password and fingerprint PAM flows, with Caelestia's clock, weather, media, system and notification cards. Falls back to Omarchy's lock view if Caelestia's fails to load.",

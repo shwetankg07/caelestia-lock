@@ -52,7 +52,7 @@ QtObject {
     readonly property int faceAuthProvider: 0
     readonly property int maxFaceAuthTries: 3
     readonly property bool triggerFaceAuthOnWake: false
-    readonly property bool hideNotifs: false
+    readonly property bool hideNotifs: !UserSettings.lockNotificationPreviews // opt-in, see config/settings.js
     readonly property bool enableSessionControls: false
   }
   readonly property QtObject dashboard: QtObject {
@@ -77,7 +77,7 @@ QtObject {
   }
 
   readonly property QtObject services: QtObject {
-    readonly property string weatherLocation: ""
+    readonly property string weatherLocation: UserSettings.weatherLocation
     readonly property int weatherUnits: TemperatureUnit.Auto
     readonly property int sensorUnits: TemperatureUnit.Celsius
     readonly property int dataUnits: DataUnit.Binary

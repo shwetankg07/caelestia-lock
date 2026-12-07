@@ -21,6 +21,43 @@ While it is enabled it takes the place of Omarchy's lock. Lock with `Super + Ctr
 
 Only one clone of `omarchy.lock` can be in use at a time. Disable any other lock plugin first.
 
+## Settings
+
+By default the lock screen shows only how many notifications you have, never their contents,
+and it makes no weather lookups. To change that, put the options you want in
+`~/.config/omarchy/caelestia.json`. The lock reads the file again when you save it.
+
+```json
+{
+  "lockNotificationPreviews": false,
+  "weatherLocation": "Pune",
+  "weatherAutoLocate": false
+}
+```
+
+| Option | Default | What it does |
+|---|---|---|
+| `lockNotificationPreviews` | `false` | Show notification contents on the lock screen, before you unlock. |
+| `weatherLocation` | `""` | A city name or `"lat,lon"`. Empty means no weather. |
+| `weatherAutoLocate` | `false` | If `weatherLocation` is empty, find your location from your IP address. |
+
+The Caelestia Dashboard plugin reads the same file, so one `weatherLocation` serves both.
+
+## What goes over the network
+
+The lock makes its own requests only after you set a weather option. They all use HTTPS,
+stop after 10 seconds, and are cut off past 512 KiB.
+
+| When | Service | What it gets |
+|---|---|---|
+| `weatherLocation` is a city name | [Open-Meteo geocoding](https://open-meteo.com) | the city name |
+| `weatherLocation` is `"lat,lon"` | [Nominatim](https://nominatim.openstreetmap.org) (OpenStreetMap) | those coordinates, to name the city |
+| `weatherAutoLocate` is on | [ipwho.is](https://ipwho.is) | your IP address |
+| any weather option is set | [Open-Meteo forecast](https://open-meteo.com) | the coordinates |
+
+The one exception is cover art. While music plays, the media player gives the lock an image
+address for the track (for example a Spotify image), and the lock loads that image.
+
 ## Remove
 
 ```bash
